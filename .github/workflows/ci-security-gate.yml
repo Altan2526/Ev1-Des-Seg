@@ -16,12 +16,12 @@ jobs:
 
     steps:
       - name: Checkout del código fuente
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
 
       - name: Configurar Python 3.13
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.13'
           cache: 'pip'
@@ -36,15 +36,15 @@ jobs:
           DJANGO_DEBUG: 'False'
           DJANGO_USE_HTTPS: 'False'
           DJANGO_ALLOWED_HOSTS: '127.0.0.1,localhost'
-          DJANGO_SECRET_KEY: 'ci-ephemeral-secret-key-not-used-in-production-0001'
-          API_ACCESS_TOKEN: 'ci-ephemeral-api-token-for-automated-unit-tests-only-0001'
         run: |
+          export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+          export API_ACCESS_TOKEN="$(python -c 'import secrets; print(secrets.token_hex(32))')"
           python manage.py check
           coverage run manage.py test
           coverage xml
 
       - name: Análisis Estático SAST y Quality Gate en SonarCloud
-        uses: SonarSource/sonarqube-scan-action@v4
+        uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602 # v6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
