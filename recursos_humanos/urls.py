@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import api_views, views
 
 urlpatterns = [
     # Rutas de gestión de personal
@@ -23,4 +23,10 @@ urlpatterns = [
     path('sueldos/preview/<int:liquidacion_id>/', views.previsualizar_liquidacion, name='previsualizar_liquidacion'),
     path('sueldos/descargar/<int:liquidacion_id>/', views.descargar_liquidacion_pdf, name='descargar_liquidacion_pdf'),
     path('documentos/preview/<str:tipo>/<int:empleado_id>/', views.previsualizar_documento, name='previsualizar_documento'),
+
+    # Endpoints API REST seguros (EV1DS-49 / Criterio 3.1.2)
+    path('api/status/', api_views.api_status, name='api_status'),
+    path('api/fichas/', api_views.api_fichas_list, name='api_fichas_list'),
+    path('api/fichas/<str:codigo>/', api_views.api_ficha_detail, name='api_ficha_detail'),
+    path('api/licencias/', api_views.api_licencias, name='api_licencias'),
 ]

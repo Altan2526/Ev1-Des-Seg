@@ -249,3 +249,6 @@ LOGGING = {
         },
     },
 }
+
+API_ACCESS_TOKEN = os.environ.get('API_ACCESS_TOKEN', '')
+API_RATE_LIMIT_PER_MIN = int(os.environ.get('API_RATE_LIMIT_PER_MIN', '60'))
