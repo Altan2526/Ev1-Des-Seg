@@ -1,0 +1,31 @@
+name: CD Despliegue Continuo a Render
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-render:
+    name: Disparar Deploy Hook en Render
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validar secreto RENDER_DEPLOY_HOOK_URL
+        env:
+          HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK_URL" ]; then
+            echo "Error: El secreto RENDER_DEPLOY_HOOK_URL no está configurado."
+            exit 1
+          fi
+
+      - name: Ejecutar despliegue seguro en Render
+        env:
+          HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          curl --fail --silent --show-error -X POST "$HOOK_URL" > /dev/null
+          echo "Despliegue disparado correctamente en Render."
