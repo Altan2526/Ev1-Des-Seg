@@ -181,11 +181,17 @@ def _serializar_licencia_segura(licencia: LicenciaMedica) -> dict:
 
 @api_security_required(('GET',))
 def api_status(request):
-    """Endpoint de verificación de estado y conectividad autenticada de la API REST."""
+    """Endpoint de verificación de estado, versión y controles activos de la API REST."""
     return _json_response({
         'servicio': 'ERP Seguridad LTDA - API REST Módulo RRHH',
-        'version': '1.0.0',
+        'version': '1.1.0',
         'estado': 'operativo',
+        'controles_activos': {
+            'esquema_autorizacion': 'Bearer HTTP Header',
+            'rate_limit_por_minuto': getattr(settings, 'API_RATE_LIMIT_PER_MIN', 60),
+            'enmascaramiento_pii': True,
+            'auditoria_cwe117': True,
+        },
         'timestamp': timezone.now().isoformat(),
     })
 

@@ -42,6 +42,14 @@ class ApiRestSeguraTestCase(TestCase):
         res = self.client.get(f"{reverse('api_fichas_list')}?token={TEST_API_TOKEN}")
         self.assertEqual(res.status_code, 400)
 
+    def test_api_status_retorna_version_y_controles(self):
+        res = self.client.get(reverse('api_status'), **self.auth_headers)
+        self.assertEqual(res.status_code, 200)
+        body = res.json()
+        self.assertEqual(body['version'], '1.1.0')
+        self.assertEqual(body['estado'], 'operativo')
+        self.assertTrue(body['controles_activos']['enmascaramiento_pii'])
+
     def test_lista_fichas_enmascara_pii(self):
         res = self.client.get(reverse('api_fichas_list'), **self.auth_headers)
         self.assertEqual(res.status_code, 200)
