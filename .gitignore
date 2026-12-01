@@ -7,11 +7,9 @@ db.sqlite3*
 .env
 staticfiles/
 
-# SonarQube / Sonar
+# SonarQube / SonarCloud (artefactos locales y reportes)
 .scannerwork/
 .sonar/
-*.sonar*
-sonar-project.properties
 coverage.xml
 .coverage
 .coverage.*
