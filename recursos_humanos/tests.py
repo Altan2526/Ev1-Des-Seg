@@ -63,7 +63,7 @@ class LicenciasTestCase(TestCase):
         self.assertContains(response, 'Juan Pérez González')
         self.assertContains(response, '11.111.111-1')
         self.assertContains(response, 'Enfermedad Común')
-        self.assertContains(response, '150000.00')
+        self.assertContains(response, '150000,00')
         self.assertContains(response, 'testuser')
 
     def test_registrar_licencia_get(self):
